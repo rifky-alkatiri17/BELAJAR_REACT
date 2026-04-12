@@ -50,13 +50,25 @@ function App() {
     setItems(items.map(item=>item.id===i? {...item, checked:!item.checked} : item));
   }
 
+<<<<<<< HEAD
+=======
+  function handleClearItems(){
+    setItems([])
+  }
+
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
   return (
     <>
       <div className="app">
         <Header />
         <Form onAddItems={handleAddItems} />
+<<<<<<< HEAD
         <GroceryList data={items}  onDeleteItems={handleDeleteItems} onChecked={handleChecked}/>
         <Footer />
+=======
+        <GroceryList data={items}  onDeleteItems={handleDeleteItems} onChecked={handleChecked} onClearItems={handleClearItems}/>
+        <Footer rekap={items} />
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
       </div>
     </>
   )

@@ -12,6 +12,7 @@ import { useState } from 'react'
 */
 
 
+<<<<<<< HEAD
 function Square({value, handleClick}){  
   return <button className='square' onClick={handleClick} > {value} </button>
 }
@@ -20,15 +21,33 @@ function Square({value, handleClick}){
 function Board() {
   const [squares, setSquares] = useState(Array(9).fill(''));
   const [xIsNext, setXIsNext] = useState(true);
+=======
+function Square({value, onHandleClick}){  
+  return <button className='square' onClick={onHandleClick} > {value} </button>
+}
+
+
+function Board({xIsNext, squares, onHandlePlay}) {
+  // const [squares, setSquares] = useState(Array(9).fill(''));
+  // const [xIsNext, setXIsNext] = useState(true);
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
 
   function handleClick(n){
     if(squares[n] || calculateWinner(squares)) return;
 
     const nextSquares = squares.slice(); // <<= copy/duplicate array/immutability
     nextSquares[n] = xIsNext? 'X' : 'O';
+<<<<<<< HEAD
     setSquares(nextSquares); //timpa
     //console.log(squares);
     setXIsNext(!xIsNext); //dibalik    
+=======
+
+    //setSquares(nextSquares); //timpa
+    //setXIsNext(!xIsNext); //dibalik    
+
+    onHandlePlay(nextSquares)
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
   }
 
   let status = ''; 
@@ -38,12 +57,17 @@ function Board() {
   }else{
     status = `Next Player: ${xIsNext? 'X' : 'O'}`
   };
+<<<<<<< HEAD
   console.log(status)
+=======
+  // console.log(status)
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
 
   return (
     <>
       <h4>{status}</h4>
       <div className='board'>
+<<<<<<< HEAD
         <Square value={squares[0]} handleClick={ () => handleClick(0)} /> {/*perlu dibungkus dg anonymus func*/}
         <Square value={squares[1]} handleClick={ () => handleClick(1)} />
         <Square value={squares[2]} handleClick={ () => handleClick(2)} />
@@ -53,12 +77,24 @@ function Board() {
         <Square value={squares[6]} handleClick={ () => handleClick(6)} />
         <Square value={squares[7]} handleClick={ () => handleClick(7)} />
         <Square value={squares[8]} handleClick={ () => handleClick(8)} />
+=======
+        <Square value={squares[0]} onHandleClick={ () => handleClick(0)} onHandlePlay={onHandlePlay} /> {/*perlu dibungkus dg anonymus func*/}
+        <Square value={squares[1]} onHandleClick={ () => handleClick(1)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[2]} onHandleClick={ () => handleClick(2)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[3]} onHandleClick={ () => handleClick(3)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[4]} onHandleClick={ () => handleClick(4)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[5]} onHandleClick={ () => handleClick(5)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[6]} onHandleClick={ () => handleClick(6)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[7]} onHandleClick={ () => handleClick(7)} onHandlePlay={onHandlePlay} />
+        <Square value={squares[8]} onHandleClick={ () => handleClick(8)} onHandlePlay={onHandlePlay} />
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
       </div>
     </>
   );
 }
 
 
+<<<<<<< HEAD
 export default function Game(){
   const [xIsNext, setXIsNext] = useState(true);
   const [history, setHistory] = useState([Array(9).fill(null)]);
@@ -78,6 +114,34 @@ export default function Game(){
         <ol>{/*TO DO*/}</ol>
       </div>
     </>
+=======
+// mengelola/menyimpan keadaan dari board
+export default function Game(){
+  const [xIsNext, setXIsNext] = useState(true);
+  const [history, setHistory] = useState( [Array(9).fill(null)] );
+  const currentSquare = history[history.length - 1]; //ambil index terakhir
+
+  function handlePlay(arr){
+    setHistory( [...history, arr] ); //copy + add
+    setXIsNext(!xIsNext);
+
+
+  }
+
+  const moves = history.map( (el,i) => {
+    
+  } );
+
+  return(
+    <div className="game">
+      <div className="game-board">
+        <Board xIsNext={xIsNext} squares={history} onHandlePlay={handlePlay} /> 
+      </div>
+      <div className="game-info">
+        <ol>{/*to do*/}</ol>
+      </div>
+    </div>
+>>>>>>> 4a9bdef5bccab3252db63f28993fced365372408
     );
 }
 
