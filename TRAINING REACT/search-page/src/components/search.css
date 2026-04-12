@@ -1,0 +1,33 @@
+/*:root {
+    --hitam: rgb(255,0,0) 
+    background-color: bisque; 
+}*/
+
+
+form{
+    display: flex; 
+    gap: 8px; 
+    margin-Top: 50px;
+    @media (prefers-color-scheme: dark) {
+        background-color: bisque;
+        width: 100%;
+        padding: 10px;
+    }
+}
+
+input{
+    padding: 8px;
+    border: "1px solid #ccc";
+    border-radius: "6px";
+    flex: 1,
+}
+
+button{
+    padding: "8px 12px";
+    background: "#aa3bff";
+    /* background: var(--hitam); */
+    color: "#fff";
+    border: "none";
+    border-radius: "6px";
+    cursor: "pointer";
+}
