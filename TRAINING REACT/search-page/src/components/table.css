@@ -1,0 +1,22 @@
+:root{
+	@media (max-width: 600px){
+		#table table{
+			font-size: 12px;
+		}
+	}
+}
+
+#table{
+	background-color: bisque;
+	width: 95%;
+}
+
+#table table{
+	width: 100%;
+	/*background-color: yellow;*/
+}
+
+#table table tbody tr td{
+	text-align: left;
+	padding-right: 10px;
+}
